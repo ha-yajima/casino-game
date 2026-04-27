@@ -1,0 +1,587 @@
+body {
+    background: radial-gradient(circle at center, #1a6d41 0%, #065e33 70%, #033a1e 100%);
+    color: white;
+    font-family: "Baskerville", "Libre Baskerville", serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* 中央にピタッと配置したいページ専用のクラス */
+.lobby-mode {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden; /* スクロールを消す */
+}
+
+/* 通常のコンテナ（ランキングなどスクロールが必要なページ用） */
+.container {
+    width: 90%;
+    max-width: 700px;
+    margin: 40px auto; /* 上下に余白を持たせて中央に置く */
+    background: #1a1a1a;
+    padding: 30px;
+    border-radius: 20px;
+    border: 3px solid #d4af37;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* カードの素材感を作るCSS */
+.card {
+    display: inline-block;
+    width: 60px;
+    height: 90px;
+    background-color: white;
+    border: 2px solid #333;
+    border-radius: 8px;
+    margin: 5px;
+    color: black;
+    text-align: center;
+    line-height: 90px;
+    font-size: 24px;
+    font-weight: bold;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+/* カードを表示するエリア：高さが動かないように固定 */
+.hand-area, .dealer-hand {
+    min-height: 120px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #1e4d35; /* 本体より少し明るい、または落ち着いた緑 */
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5); /* 内側に影をつけて凹みを表現 */
+}
+
+/* 操作ボタンを横に並べ、押しやすくする */
+form {
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* ボタン同士の間隔 */
+    margin-top: 20px;
+}
+
+/* PC向けの大きなボタンデザイン */
+input[type="submit"] {
+    font-family: "Baskerville", "Libre Baskerville", serif;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 15px 30px;
+    border-radius: 50px; /* 丸みのあるボタン */
+    transition: all 0.2s ease; /* 動きを滑らかに */
+    border: none;
+    box-shadow: 0 4px 0 #b18d2b; /* 押しボタン風の立体感 */
+}
+
+/* ボタンの種類で色を変える（直感的操作） */
+input[name="hit"] {
+    background: #4caf50;
+    color: white;
+}
+input[name="stand"] {
+    background: #f44336;
+    color: white;
+}
+
+/* ホバー時の演出：少し浮き上がる */
+input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #b18d2b;
+    filter: brightness(1.1);
+}
+
+/* クリックした時の演出：凹む */
+input[type="submit"]:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+h1 {
+    color: #ffeb3b; /* より明るい黄色 */
+    text-align: center;
+    font-size: 2.8rem;
+    text-transform: uppercase;
+    border-bottom: 2px solid #d4af37;
+    padding-bottom: 15px;
+    text-shadow: 0 0 10px rgba(255, 235, 59, 0.7), 0 0 20px rgba(212, 175, 55, 0.5); /* ゴールドの発光 */
+    letter-spacing: 3px;
+}
+
+/* ポイント表示 */
+.point-display {
+    font-size: 1.5rem;
+    text-align: center;
+    margin: 20px 0;
+    background: #004d40; /* カジノテーブルの緑 */
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.point-display strong {
+    color: #ffeb3b;
+}
+
+/* ボタン */
+input[type="submit"], button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(to bottom, #d4af37, #b8860b);
+    border: none;
+    border-radius: 5px;
+    color: #000;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type="submit"]:hover {
+    background: #ffd700;
+    transform: scale(1.02);
+}
+
+/* リンク */
+a {
+    color: #81d4fa;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 15px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* 操作ボタンの差別化 */
+input[name="hit"] {
+    background: linear-gradient(to bottom, #4caf50, #2e7d32); /* 緑：進む */
+    color: white;
+}
+input[name="stand"] {
+    background: linear-gradient(to bottom, #f44336, #c62828); /* 赤：止まる */
+    color: white;
+}
+
+/* テキスト入力欄の「事務作業感」を消す */
+input[type="text"], 
+input[type="password"],
+input[type="email"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.3); /* 背景を暗くして透過させる */
+    border: 1px solid #d4af37;     /* ゴールドの細い枠線 */
+    border-radius: 8px;           /* 少し角を丸く */
+    color: #fff;                  /* 入力文字は白 */
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    outline: none;                /* デフォルトの青い枠を消す */
+}
+
+/* 入力欄にフォーカスした時（クリックした時）の演出 */
+input[type="text"]:focus, 
+input[type="password"]:focus {
+    background: rgba(0, 0, 0, 0.5);
+    border-color: #ffeb3b;         /* より明るい黄色に */
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); /* ぼんやり光らせる */
+}
+
+/* プレースホルダー（入力見本文字）の色 */
+::placeholder {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* メニューを横並びのカードにする */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 3列に固定 */
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.menu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #2c3e50 0%, #1a1a1a 100%); /* グラデーション */
+    border: 2px solid #d4af37;
+    border-radius: 15px;
+    text-decoration: none;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 0 #967520; /* 押しボタン風の立体感 */
+}
+
+/* ホバー時は沈み込ませる（カジノボタンの道理） */
+.menu-item:hover {
+    transform: translateY(4px); /* 少し下がる */
+    background: linear-gradient(135deg, #3e5871 0%, #2c2c2c 100%);
+    box-shadow: 0 4px 0 #967520; /* 影を薄く */
+}
+
+.menu-item .icon {
+    font-size: 3.5rem; /* 大きく */
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5)); /* アイコンも光らせる */
+}
+/* ユーザー情報エリアの特別装飾 */
+.user-info {
+    background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid #d4af37;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+    margin-bottom: 30px;
+}
+
+.user-info p {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.balance-card {
+    margin-top: 10px;
+}
+
+/* 所持ポイントを強調 */
+.balance-card .amount {
+    display: block;
+    font-size: 2.2rem; /* 大きく */
+    color: #ffeb3b;
+    text-shadow: 0 0 10px rgba(255, 235, 59, 0.6);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.back {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #c0c0c0;
+    color: #1a1a1a;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    border: 1px solid #444;
+}
+
+.back:hover {
+    background: #444;
+    color: #fff;
+}
+
+/* フッターのボタン（ログアウト・退会） */
+.lobby-footer {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn-secondary {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #333;
+    color: #bbb;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    border: 1px solid #444;
+}
+
+.btn-secondary:hover {
+    background: #444;
+    color: #fff;
+}
+
+.btn-danger {
+    display: inline-block;
+    padding: 10px 20px;
+    background: transparent;
+    color: #b84848;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    border: 1px solid #442222;
+    transition: all 0.3s;
+}
+
+.btn-danger:hover {
+    background: #442222;
+    color: #ff8888;
+}
+
+/* 負けた時のカードの演出 */
+.card-burst {
+    background-color: #ffcdd2 !important; /* 薄い赤 */
+    border-color: #f44336 !important;
+    opacity: 0.7;
+}
+
+.help-box.alert {
+    background: #f44336; /* 赤色で注意を引く */
+    border: 2px solid #ffeb3b;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 10px;
+    animation: pulse 2s infinite; /* 点滅させて気づかせる */
+}
+
+.btn-charge {
+    display: inline-block;
+    background: #ffeb3b;
+    color: #333;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+/* テーブル全体の装飾 */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px; /* 行の間に隙間を作ってカードっぽくする */
+    border: none;
+    margin-top: 20px;
+}
+
+th {
+    background-color: #d4af37; /* ゴールド */
+    color: #1a1a1a;
+    padding: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+td {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    text-align: center;
+    border: none;
+    transition: background 0.3s;
+}
+
+/* 1位〜3位の特別色（道理） */
+tr:nth-child(2) td { border-left: 5px solid #ffd700; background: rgba(255, 215, 0, 0.1); } /* 金 */
+tr:nth-child(3) td { border-left: 5px solid #c0c0c0; background: rgba(192, 192, 192, 0.1); } /* 銀 */
+tr:nth-child(4) td { border-left: 5px solid #cd7f32; background: rgba(205, 127, 50, 0.1); } /* 銅 */
+
+/* 行にマウスを乗せたときのハイライト */
+tr:hover td {
+    background-color: rgba(212, 175, 55, 0.2);
+    cursor: default;
+}
+
+.my-rank-box strong {
+    font-size: 1.8rem;
+    color: #ffeb3b;
+    text-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+}
+
+.rank-advice {
+    font-size: 0.9rem;
+    color: #ccc;
+    font-style: italic;
+    margin-top: 10px;
+}
+/* 収支のプラス・マイナスによる色分け */
+.profit-plus {
+    color: #ff5252; /* 赤系（カジノでは利益が目立つ色） */
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(255, 82, 82, 0.3);
+}
+
+.profit-minus {
+    color: #448aff; /* 青系（損失） */
+}
+
+/* 自分の順位表示ボックス（先ほど提案したもの） */
+.my-rank-box {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* メニューアイテム自体の下線を消す */
+.menu-item, .menu-item:hover {
+    text-decoration: none;
+}
+
+/* もし中のラベル（文字部分）にだけ下線が出る設定があるなら、そこも狙い撃ちします */
+.menu-item .label {
+    text-decoration: none;
+}
+
+/* ボタン系クラスのホバー時下線を一括で無効化 */
+.btn-secondary, .btn-danger, .back {
+    text-decoration: none;
+}
+.btn-secondary:hover, .btn-danger:hover, .back:hover {
+    text-decoration: none;
+}
+
+.activity-list {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.activity-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 3px solid #d4af37; /* 左端にアクセント */
+}
+
+.activity-item .time {
+    color: #888;
+    font-size: 0.8rem;
+    min-width: 50px;
+}
+
+.activity-item .name {
+    flex: 1;
+    margin-left: 10px;
+}
+
+.activity-item .game {
+    background: #333;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    margin-right: 15px;
+}
+
+/* style.css に追加 */
+.result-overlay {
+    text-align: center;
+    animation: popIn 0.5s ease-out; /* ふわっと出てくる */
+    margin: 10px 0;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* 勝った時：赤（情熱・勝利） */
+.text-win { 
+    color: #ff4d4d; 
+    font-size: 3rem; 
+    text-shadow: 0 0 10px rgba(255, 77, 77, 0.5); 
+}
+
+/* 負けた時：青（冷淡・敗北） */
+.text-lose { 
+    color: #4d94ff; 
+    font-size: 3rem; 
+    text-shadow: 0 0 10px rgba(77, 148, 255, 0.5);
+}
+
+/* 引き分け：黄（中立） */
+.text-draw {
+    color: #ffd700;
+    font-size: 3rem;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* 収支の数字 */
+.diff-amount { 
+    font-size: 1.5rem; 
+    font-weight: bold; 
+}
+
+/* 画面幅が600px以下（スマホ）の場合のルール */
+@media (max-width: 600px) {
+    .container {
+        width: 80%;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 1.8rem; /* タイトルを少し小さく */
+    }
+
+    /* メニューを3列から2列（または1列）に変更 */
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 15px;
+    }
+
+    /* カードのサイズをスマホ向けに縮小 */
+    .card {
+        width: 45px;
+        height: 70px;
+        line-height: 70px;
+        font-size: 18px;
+    }
+
+    .user-info .amount {
+        font-size: 1.5rem;
+    }
+
+    .registration {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* 横方向の中央 */
+    justify-content: flex-start; /* 上から並べる（重要） */
+    min-height: 100vh;
+    padding: 20px; /* 端に余裕を持たせる */
+    box-sizing: border-box;
+    overflow-x: hidden; /* 横スクロールを防止 */
+    }
+
+    .registration .container {
+        margin-top: auto;
+        margin-bottom: auto;
+    }
+
+    .registration form {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* 横方向の中央 */
+        padding: 20px; /* 端に余裕を持たせる */
+        box-sizing: border-box;
+        overflow-x: hidden; /* 横スクロールを防止 */
+    }
+
+    input[type="submit"] {
+    cursor: pointer;
+    font-size: 1.0rem;
+    padding: 15px 10px;
+    border-radius: 50px; /* 丸みのあるボタン */
+    transition: all 0.2s ease; /* 動きを滑らかに */
+    border: none;
+    box-shadow: 0 4px 0 #b18d2b; /* 押しボタン風の立体感 */
+    }
+    .withdrawal {
+    font-size: 1.5rem;
+    }
+
+}
